@@ -620,419 +620,150 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- 8. FOOTER & SHARING -->
-  <footer class="border-t gold-hairline bg-parchment/75 px-5 py-14 text-center sm:px-8">
-    <div class="mx-auto max-w-2xl space-y-4">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
-        With love &amp; du'a
-      </p>
-
-      <p class="text-xs font-medium uppercase tracking-[0.18em] text-slate">
-        26 December 2026 &middot; Dharmadam, Kerala
-      </p>
-
-      <h2 class="pt-2 font-serif text-4xl font-semibold text-emerald-deep sm:text-5xl">
-        Anas <span class="italic font-normal text-gold-antique">&amp;</span> Nidha
-      </h2>
-
-      <p class="text-xs leading-relaxed text-slate sm:text-sm">
-        Nikah &middot; Darussalam Masjid, Dharmadam <span class="mx-1.5 text-gold-antique">|</span> Reception &middot; Baithul Ameen, Mammakkunnu
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-6">
-        <button
-          id="whatsapp-share-btn"
-          type="button"
-          class="inline-flex items-center gap-2.5 rounded-full bg-emerald-deep px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-ivory shadow-sm transition hover:bg-emerald-muted active:scale-95"
-        >
-          <svg class="h-4 w-4 text-gold-light" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          <span>Share on WhatsApp</span>
-        </button>
-
-        <button
-          id="copy-link-btn"
-          type="button"
-          class="inline-flex items-center gap-2 rounded-full border gold-hairline bg-white px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-emerald-deep shadow-sm transition hover:bg-gold-pale active:scale-95"
-        >
-          <svg class="h-4 w-4 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-          </svg>
-          <span>Copy link</span>
-        </button>
-      </div>
-
-      <p class="pt-6 text-[11px] tracking-wider text-slate/75">
-        Hosted with love by the family of Mr. Abdul Azeez Karammal
-      </p>
-    </div>
+  <footer class="border-t gold-hairline bg-ivory px-5 py-8 text-center text-xs text-slate">
+    <p class="font-serif text-lg text-emerald-deep">Anas &amp; Nidha &middot; 2026</p>
   </footer>
 
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-6 rounded-full bg-emerald-deep px-6 py-3 text-xs font-medium tracking-wider text-ivory opacity-0 shadow-xl transition-all duration-300"
-  >
-    Link copied to clipboard
-  </div>
-
   <script>
-    // Floating Rose Petals
-    (function initPetals() {
-      const field = document.getElementById('petal-field');
-      if (!field) return;
+    const petalField = document.getElementById('petal-field');
+    if (petalField && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const tones = ['t-light', 't-mid', 't-deep'];
       for (let i = 0; i < 18; i++) {
-        const p = document.createElement('span');
-        p.className = 'petal ' + tones[i % tones.length];
-        p.style.left = ((i * 5.7) % 98) + '%';
-        p.style.setProperty('--w', (11 + (i % 5) * 2.5) + 'px');
-        p.style.setProperty('--dur', (14 + (i % 6) * 3) + 's');
-        p.style.setProperty('--sway', (4 + (i % 4)) + 's');
-        p.style.setProperty('--delay', '-' + ((i * 2.3) % 16) + 's');
-        field.appendChild(p);
-      }
-    })();
-
-    // Cover & Song starting strictly at 0:40 (40s)
-    const coverOverlay = document.getElementById('cover-overlay');
-    const openInviteBtn = document.getElementById('open-invite-btn');
-    const bgMusic = document.getElementById('bg-music');
-    const musicToggleBtn = document.getElementById('music-toggle-btn');
-    const musicStatus = document.getElementById('music-status');
-
-    const START_TIME = 40;
-    let shouldStartAtForty = false;
-    let hasJumpedToForty = false;
-
-    if (bgMusic) {
-      bgMusic.preload = 'metadata';
-    }
-
-    function setFortySeconds() {
-      if (!bgMusic) return;
-      try {
-        if (bgMusic.readyState >= 1) {
-          const maxTime = Number.isFinite(bgMusic.duration) && bgMusic.duration > START_TIME
-            ? bgMusic.duration - 0.5
-            : START_TIME;
-          bgMusic.currentTime = Math.min(START_TIME, maxTime);
-        }
-      } catch (_) {}
-    }
-
-    function playFromForty() {
-      if (!bgMusic) return;
-      shouldStartAtForty = true;
-      hasJumpedToForty = false;
-
-      setFortySeconds();
-
-      const playPromise = bgMusic.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            setFortySeconds();
-            musicStatus.textContent = 'Pause Music';
-          })
-          .catch(() => {
-            musicStatus.textContent = 'Play Music';
-          });
-      } else {
-        musicStatus.textContent = 'Pause Music';
+        const petal = document.createElement('span');
+        petal.className = `petal ${tones[i % tones.length]}`;
+        petal.style.left = `${(i * 5.7) % 100}%`;
+        petal.style.setProperty('--w', `${11 + (i % 6) * 2}px`);
+        petal.style.setProperty('--dur', `${15 + (i % 7) * 2}s`);
+        petal.style.setProperty('--sway', `${4 + (i % 4)}s`);
+        petal.style.setProperty('--delay', `${-(i * 1.4)}s`);
+        petalField.appendChild(petal);
       }
     }
 
-    if (bgMusic) {
-      bgMusic.addEventListener('loadedmetadata', () => {
-        if (shouldStartAtForty && !hasJumpedToForty) {
-          setFortySeconds();
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => observer.observe(el));
 
-      bgMusic.addEventListener('canplay', () => {
-        if (shouldStartAtForty && !hasJumpedToForty && bgMusic.currentTime < START_TIME - 1) {
-          setFortySeconds();
-        }
-      });
-
-      bgMusic.addEventListener('seeked', () => {
-        if (shouldStartAtForty && Math.abs(bgMusic.currentTime - START_TIME) < 2) {
-          hasJumpedToForty = true;
-          shouldStartAtForty = false;
-        }
-      });
-
-      bgMusic.addEventListener('timeupdate', () => {
-        // If browser started at 0s and buffered/jumped later, snap back to 40s once
-        if (shouldStartAtForty && !hasJumpedToForty && bgMusic.readyState >= 2) {
-          if (bgMusic.currentTime < START_TIME - 1.5 || bgMusic.currentTime > START_TIME + 4) {
-            setFortySeconds();
-          } else {
-            hasJumpedToForty = true;
-            shouldStartAtForty = false;
-          }
-        }
-
-        // Loop back to 0:40 instead of 0:00 when the song ends
-        if (bgMusic.duration && bgMusic.currentTime >= bgMusic.duration - 0.35) {
-          bgMusic.currentTime = START_TIME;
-        }
-      });
-    }
-
-    if (musicToggleBtn && bgMusic) {
-      musicToggleBtn.addEventListener('click', () => {
-        if (bgMusic.paused) {
-          playFromForty();
-        } else {
-          shouldStartAtForty = false;
-          bgMusic.pause();
-          musicStatus.textContent = 'Play Music';
-        }
-      });
-    }
-
-    document.body.style.overflow = 'hidden';
-
-    if (openInviteBtn) {
-      openInviteBtn.addEventListener('click', () => {
-        if (coverOverlay) {
-          coverOverlay.classList.add('opened');
-        }
-        document.body.style.overflow = '';
-        playFromForty();
-        setTimeout(revealOnScroll, 250);
-      });
-    }
-
-    // Scroll Reveal
-    const revealElements = document.querySelectorAll('.reveal');
-
-    function revealOnScroll() {
-      const windowHeight = window.innerHeight;
-      revealElements.forEach((el) => {
-        const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 60) {
-          el.classList.add('visible');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', revealOnScroll, { passive: true });
-    window.addEventListener('load', revealOnScroll);
-
-    // Live Ticking Countdown
-    const nikahTimestamp = new Date('2026-12-26T16:00:00+05:30').getTime();
-
+    const targetDate = new Date('2026-12-26T16:00:00+05:30').getTime();
     function updateCountdown() {
-      const now = Date.now();
-      const distance = nikahTimestamp - now;
-
-      const daysEl = document.getElementById('cd-days');
-      const hoursEl = document.getElementById('cd-hours');
-      const minsEl = document.getElementById('cd-mins');
-      const secsEl = document.getElementById('cd-secs');
-      const captionEl = document.getElementById('countdown-caption');
-
-      if (distance <= 0) {
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minsEl.textContent = '00';
-        secsEl.textContent = '00';
-        captionEl.textContent = 'Alhamdulillah, the blessed union has begun!';
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      daysEl.textContent = String(days).padStart(2, '0');
-      hoursEl.textContent = String(hours).padStart(2, '0');
-      minsEl.textContent = String(minutes).padStart(2, '0');
-      secsEl.textContent = String(seconds).padStart(2, '0');
+      const diff = Math.max(0, targetDate - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
     }
-
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Calendar (.ics) Download
-    function downloadICS(eventType) {
-      let title, description, location, dtStart, dtEnd, filename;
+    const bgMusic = document.getElementById('bg-music');
+    const openBtn = document.getElementById('open-invite-btn');
+    const coverOverlay = document.getElementById('cover-overlay');
+    const toggleBtn = document.getElementById('music-toggle-btn');
+    const musicStatus = document.getElementById('music-status');
 
-      if (eventType === 'nikah') {
-        title = 'Nikah Ceremony: Anas MK & Fathimathul Nidha U';
-        description = 'Nikah ceremony of Anas MK (S/o Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi) and Fathimathul Nidha U (D/o Mr. Ibrahim Vazhayil & Mrs. Sahira Ummalil).';
-        location = 'Darussalam Masjid, Dharmadam, Kerala';
-        dtStart = '20261226T103000Z';
-        dtEnd = '20261226T120000Z';
-        filename = 'Anas-Nidha-Nikah.ics';
-      } else {
-        title = 'Wedding Reception (Walima): Anas MK & Fathimathul Nidha U';
-        description = 'Groom-side Wedding Reception (Walima) hosted by The Groom\'s Family at Baithul Ameen, Mammakkunnu.';
-        location = 'Baithul Ameen, Mammakkunnu, Kerala';
-        dtStart = '20261227T063000Z';
-        dtEnd = '20261227T103000Z';
-        filename = 'Anas-Nidha-Reception.ics';
+    function syncMusicLabel() {
+      musicStatus.textContent = bgMusic.paused ? 'Play Music' : 'Pause Music';
+    }
+
+    async function playSong() {
+      try {
+        await bgMusic.play();
+      } catch (err) {
+        console.error('Audio playback failed:', err);
       }
+      syncMusicLabel();
+    }
 
-      const icsContent = [
+    openBtn?.addEventListener('click', () => {
+      coverOverlay?.classList.add('opened');
+      playSong();
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        playSong();
+      } else {
+        bgMusic.pause();
+        syncMusicLabel();
+      }
+    });
+
+    bgMusic.addEventListener('play', syncMusicLabel);
+    bgMusic.addEventListener('pause', syncMusicLabel);
+
+    function downloadICS(type) {
+      const isNikah = type === 'nikah';
+      const title = isNikah ? 'Nikah Ceremony - Anas & Nidha' : 'Wedding Reception (Walima) - Anas & Nidha';
+      const location = isNikah ? 'Darussalam Masjid, Dharmadam' : 'Baithul Ameen, Mammakkunnu';
+      const start = isNikah ? '20261226T103000Z' : '20261227T063000Z';
+      const end = isNikah ? '20261226T123000Z' : '20261227T103000Z';
+      const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//Anas & Nidha Wedding//EN',
-        'CALSCALE:GREGORIAN',
         'BEGIN:VEVENT',
-        `DTSTART:${dtStart}`,
-        `DTEND:${dtEnd}`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
         `SUMMARY:${title}`,
-        `DESCRIPTION:${description}`,
         `LOCATION:${location}`,
         'END:VEVENT',
         'END:VCALENDAR',
       ].join('\r\n');
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      showToast('Calendar invite downloaded');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${type}-anas-nidha.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    // Wishes Guestbook
     const wishForm = document.getElementById('wish-form');
     const wishesList = document.getElementById('wishes-list');
-    const WISHES_KEY = 'anas_nidha_groom_wishes_v2';
+    let hasFirstWish = false;
 
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function renderWishes() {
-      let saved = [];
-      try {
-        saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
-      } catch (e) {
-        saved = [];
-      }
-
-      if (!saved.length) {
-        wishesList.innerHTML = `
-          <p class="text-center font-serif text-base italic text-slate">
-            Be the first to send your du'a and wishes to Anas &amp; Nidha.
-          </p>
-        `;
-        return;
-      }
-
-      wishesList.innerHTML = saved
-        .map(
-          (item) => `
-          <div class="rounded-2xl border gold-hairline bg-ivory/80 p-4">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-sm text-emerald-deep">${escapeHTML(item.name)}</span>
-              <span class="text-[11px] text-slate">${escapeHTML(item.date)}</span>
-            </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink">${escapeHTML(item.message)}</p>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    wishForm.addEventListener('submit', (e) => {
+    wishForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       const nameInput = document.getElementById('guest-name');
-      const messageInput = document.getElementById('guest-message');
+      const msgInput = document.getElementById('guest-message');
       const name = nameInput.value.trim();
-      const message = messageInput.value.trim();
+      const message = msgInput.value.trim();
       if (!name || !message) return;
 
-      let saved = [];
-      try {
-        saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
-      } catch (err) {
-        saved = [];
+      if (!hasFirstWish) {
+        wishesList.innerHTML = '';
+        hasFirstWish = true;
       }
 
-      saved.unshift({
-        name,
-        message,
-        date: new Date().toLocaleDateString('en-GB', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        }),
-      });
+      const item = document.createElement('div');
+      item.className = 'rounded-2xl border gold-hairline bg-ivory/80 p-4 text-left';
+      const author = document.createElement('p');
+      author.className = 'font-serif text-lg font-semibold text-emerald-deep';
+      author.textContent = name;
+      const body = document.createElement('p');
+      body.className = 'mt-1 text-sm text-ink';
+      body.textContent = message;
 
-      try {
-        localStorage.setItem(WISHES_KEY, JSON.stringify(saved));
-      } catch (err) {}
+      item.appendChild(author);
+      item.appendChild(body);
+      wishesList.prepend(item);
 
       nameInput.value = '';
-      messageInput.value = '';
-      renderWishes();
-      showToast('Thank you! Your du\'a & wish has been added.');
-    });
-
-    renderWishes();
-
-    // WhatsApp Share & Copy Link
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.classList.remove('opacity-0', 'translate-y-6');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-6');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-
-    document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
-      const shareText = [
-        '﷽',
-        '*Nikah & Wedding Reception — Anas & Nidha*',
-        '',
-        'With joyful hearts, Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi cordially invite you and your family to the Nikah and Wedding Reception of their son *Anas MK* with *Fathimathul Nidha U*.',
-        '',
-        '• *Nikah:* Saturday, 26 Dec 2026 (After Asr) at Darussalam Masjid, Dharmadam',
-        '• *Reception (Walima):* Sunday, 27 Dec 2026 (12:00 PM onwards) at Baithul Ameen, Mammakkunnu',
-        '',
-        'View Invitation:',
-        window.location.href,
-      ].join('\n');
-
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    });
-
-    document.getElementById('copy-link-btn').addEventListener('click', () => {
-      const tempInput = document.createElement('input');
-      tempInput.value = window.location.href;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Invitation link copied!');
-      } catch (err) {
-        showToast('Unable to copy link');
-      }
-      document.body.removeChild(tempInput);
+      msgInput.value = '';
     });
   </script>
 </body>
