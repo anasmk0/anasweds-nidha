@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -33,6 +33,7 @@
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['"Lora"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             arabic: ['"Amiri"', 'serif'],
           },
@@ -135,7 +136,7 @@
 <body class="font-sans antialiased selection:bg-gold-pale selection:text-emerald-deep">
 
   <div class="petal-field" id="petal-field" aria-hidden="true"></div>
-  <audio id="bg-music" src="nazar-lagi-wedding.mp3" preload="auto" loop></audio>
+  <audio id="bg-music" src="nazar-lagi-wedding.mp3" preload="metadata" loop></audio>
 
   <!-- 1. INTERACTIVE COVER OVERLAY -->
   <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory islamic-pattern px-5 py-8 text-center">
@@ -257,7 +258,7 @@
 
         <blockquote class="mx-auto max-w-xl">
           <p class="font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
-            “And of His signs is this: He created for you, from among yourselves, spouses so that you may find rest in them, and He placed between you love and mercy. Surely in that are signs for people who reflect.”
+            “And among His signs is this: He has formed partners for you from your own kind so you may find peace in them, and He has woven affection and mercy between your hearts. Verily, in this are clear signs for those who reflect.”
           </p>
           <footer class="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-gold-antique">
             Surah Ar-Rum &middot; 30:21
@@ -323,14 +324,14 @@
         <h2 class="mt-2 font-serif text-3xl font-semibold text-emerald-deep sm:text-5xl">
           Two days, <span class="italic font-normal text-gold-antique">one blessed union</span>
         </h2>
-        <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate sm:text-base">
-          In the name of Allah, the Most Gracious, the Most Merciful — with joyful hearts,
-          <strong class="font-semibold text-ink">Mr. Abdul Azeez Karammal</strong> &amp;
-          <strong class="font-semibold text-ink">Mrs. Ayisha Manherikkandi</strong> warmly invite you to the Nikah and wedding celebrations of their son
-          <strong class="font-semibold text-emerald-deep">Anas MK</strong> with
-          <strong class="font-semibold text-emerald-deep">Fathimathul Nidha U</strong>, daughter of
-          <strong class="font-semibold text-ink">Mr. Ibrahim Vazhayil</strong> &amp;
-          <strong class="font-semibold text-ink">Mrs. Sahira Ummalil</strong>.
+        <p class="mx-auto mt-5 max-w-2xl font-editorial text-sm leading-relaxed text-slate sm:text-base">
+          With gratitude in our hearts and prayers upon our lips,
+          <strong class="font-semibold italic text-ink">Mr. Abdul Azeez Karammal</strong> &amp;
+          <strong class="font-semibold italic text-ink">Mrs. Ayisha Manherikkandi</strong> joyfully seek your presence as their son
+          <strong class="font-semibold text-emerald-deep">Anas MK</strong> embarks on a lifelong bond with
+          <strong class="font-semibold text-emerald-deep">Fathimathul Nidha U</strong>, beloved daughter of
+          <strong class="font-semibold italic text-ink">Mr. Ibrahim Vazhayil</strong> &amp;
+          <strong class="font-semibold italic text-ink">Mrs. Sahira Ummalil</strong>.
         </p>
       </div>
 
@@ -528,7 +529,7 @@
       </div>
 
       <p class="reveal mt-8 text-center font-serif text-lg italic text-slate">
-        With love and compliments from <span class="font-medium text-emerald-deep">Karammal &amp; Manherikkandi Families</span>
+        With love and compliments from <span class="font-medium text-emerald-deep">Siblings &amp; Family</span>
       </p>
     </section>
 
@@ -698,55 +699,117 @@
       }
     })();
 
-    // Cover & Song starting at 0:40 (40s)
+    // Cover & Song starting strictly at 0:40 (40s)
     const coverOverlay = document.getElementById('cover-overlay');
     const openInviteBtn = document.getElementById('open-invite-btn');
     const bgMusic = document.getElementById('bg-music');
     const musicToggleBtn = document.getElementById('music-toggle-btn');
     const musicStatus = document.getElementById('music-status');
+
     const START_TIME = 40;
+    let shouldStartAtForty = false;
+    let hasJumpedToForty = false;
 
-    function startMusicAtOffset() {
+    if (bgMusic) {
+      bgMusic.preload = 'metadata';
+    }
+
+    function setFortySeconds() {
       if (!bgMusic) return;
-      const playFromOffset = () => {
-        if (bgMusic.currentTime < START_TIME) {
-          bgMusic.currentTime = START_TIME;
+      try {
+        if (bgMusic.readyState >= 1) {
+          const maxTime = Number.isFinite(bgMusic.duration) && bgMusic.duration > START_TIME
+            ? bgMusic.duration - 0.5
+            : START_TIME;
+          bgMusic.currentTime = Math.min(START_TIME, maxTime);
         }
-        bgMusic.play().then(() => {
-          musicStatus.textContent = 'Pause Music';
-        }).catch(() => {});
-      };
+      } catch (_) {}
+    }
 
-      if (bgMusic.readyState >= 1) {
-        playFromOffset();
+    function playFromForty() {
+      if (!bgMusic) return;
+      shouldStartAtForty = true;
+      hasJumpedToForty = false;
+
+      setFortySeconds();
+
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            setFortySeconds();
+            musicStatus.textContent = 'Pause Music';
+          })
+          .catch(() => {
+            musicStatus.textContent = 'Play Music';
+          });
       } else {
-        bgMusic.addEventListener('loadedmetadata', playFromOffset, { once: true });
+        musicStatus.textContent = 'Pause Music';
       }
     }
 
-    bgMusic.addEventListener('timeupdate', () => {
-      if (bgMusic.duration && bgMusic.currentTime >= bgMusic.duration - 0.3) {
-        bgMusic.currentTime = START_TIME;
-      }
-    });
+    if (bgMusic) {
+      bgMusic.addEventListener('loadedmetadata', () => {
+        if (shouldStartAtForty && !hasJumpedToForty) {
+          setFortySeconds();
+        }
+      });
 
-    musicToggleBtn.addEventListener('click', () => {
-      if (bgMusic.paused) {
-        startMusicAtOffset();
-      } else {
-        bgMusic.pause();
-        musicStatus.textContent = 'Play Music';
-      }
-    });
+      bgMusic.addEventListener('canplay', () => {
+        if (shouldStartAtForty && !hasJumpedToForty && bgMusic.currentTime < START_TIME - 1) {
+          setFortySeconds();
+        }
+      });
+
+      bgMusic.addEventListener('seeked', () => {
+        if (shouldStartAtForty && Math.abs(bgMusic.currentTime - START_TIME) < 2) {
+          hasJumpedToForty = true;
+          shouldStartAtForty = false;
+        }
+      });
+
+      bgMusic.addEventListener('timeupdate', () => {
+        // If browser started at 0s and buffered/jumped later, snap back to 40s once
+        if (shouldStartAtForty && !hasJumpedToForty && bgMusic.readyState >= 2) {
+          if (bgMusic.currentTime < START_TIME - 1.5 || bgMusic.currentTime > START_TIME + 4) {
+            setFortySeconds();
+          } else {
+            hasJumpedToForty = true;
+            shouldStartAtForty = false;
+          }
+        }
+
+        // Loop back to 0:40 instead of 0:00 when the song ends
+        if (bgMusic.duration && bgMusic.currentTime >= bgMusic.duration - 0.35) {
+          bgMusic.currentTime = START_TIME;
+        }
+      });
+    }
+
+    if (musicToggleBtn && bgMusic) {
+      musicToggleBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+          playFromForty();
+        } else {
+          shouldStartAtForty = false;
+          bgMusic.pause();
+          musicStatus.textContent = 'Play Music';
+        }
+      });
+    }
 
     document.body.style.overflow = 'hidden';
 
-    openInviteBtn.addEventListener('click', () => {
-      coverOverlay.classList.add('opened');
-      document.body.style.overflow = '';
-      startMusicAtOffset();
-      setTimeout(revealOnScroll, 250);
-    });
+    if (openInviteBtn) {
+      openInviteBtn.addEventListener('click', () => {
+        if (coverOverlay) {
+          coverOverlay.classList.add('opened');
+        }
+        document.body.style.overflow = '';
+        playFromForty();
+        setTimeout(revealOnScroll, 250);
+      });
+    }
 
     // Scroll Reveal
     const revealElements = document.querySelectorAll('.reveal');
