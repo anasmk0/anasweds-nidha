@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas &amp; Nidha — Nikah &amp; Wedding Reception</title>
+  <meta name="description" content="In the name of Allah, Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi warmly invite you to the Nikah and Wedding Reception of Anas MK & Fathimathul Nidha U." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean UI), Amiri (Arabic Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            parchment: '#F3EDE2',
+            emerald: {
+              deep: '#1B3B2B',
+              muted: '#2A523E',
+              soft: '#EBF0EC',
+            },
+            gold: {
+              antique: '#B8924A',
+              light: '#D4B77A',
+              pale: '#F6EFE0',
+            },
+            ink: '#242925',
+            slate: '#5C645E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(27, 59, 43, 0.08)',
+            card: '0 10px 30px -10px rgba(27, 59, 43, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle geometric pattern and refined styling */
+    body {
+      background-color: #FAF7F2;
+      color: #242925;
+      overflow-x: hidden;
+    }
+
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(184, 146, 74, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(27, 59, 43, 0.06) 1px, #FAF7F2 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Smooth scroll reveal classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle gold hairline border */
+    .gold-hairline {
+      border-color: rgba(184, 146, 74, 0.32);
+    }
+
+    /* Envelope cover overlay transition */
+    #cover-overlay {
+      transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
+    }
+
+    #cover-overlay.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Gentle floating animation for cover ornament */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-pale selection:text-emerald-deep">
+
+  <!-- ===================================================================== -->
+  <!-- 1. INTERACTIVE COVER / HERO OVERLAY ("Open Invitation")               -->
+  <!-- ===================================================================== -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory islamic-pattern px-5 py-8 text-center">
+    <!-- Decorative Outer Frame -->
+    <div class="relative flex h-full w-full max-w-lg flex-col items-center justify-between rounded-3xl border gold-hairline bg-ivory/90 px-6 py-10 shadow-soft backdrop-blur-sm sm:px-10">
+      
+      <!-- Corner Islamic Filigree Ornaments (Top Left & Top Right) -->
+      <svg class="pointer-events-none absolute left-4 top-4 h-12 w-12 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
+        <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+        <path d="M4 20C14 20 20 14 20 4" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="pointer-events-none absolute right-4 top-4 h-12 w-12 rotate-90 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
+        <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+        <path d="M4 20C14 20 20 14 20 4" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <!-- Top Bismillah & Subtitle -->
+      <div class="mt-2 space-y-2 animate-float">
+        <p class="font-arabic text-3xl text-emerald-deep sm:text-4xl" aria-label="Bismillah">﷽</p>
+        <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-antique">
+          Nikah &amp; Wedding Reception
+        </p>
+      </div>
+
+      <!-- Center Main Title & Date -->
+      <div class="my-auto space-y-5">
+        <div class="mx-auto flex items-center justify-center gap-3 text-gold-antique/70">
+          <span class="h-px w-10 bg-gold-antique/40"></span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+          </svg>
+          <span class="h-px w-10 bg-gold-antique/40"></span>
+        </div>
+
+        <h1 class="font-serif text-5xl font-semibold tracking-tight text-emerald-deep sm:text-6xl">
+          Anas <span class="font-normal italic text-gold-antique">&amp;</span> Nidha
+        </h1>
+
+        <p class="font-serif text-lg italic text-slate sm:text-xl">
+          Saturday &middot; 26 December 2026
+        </p>
+
+        <p class="mx-auto max-w-xs text-xs leading-relaxed text-slate/90">
+          Together with our families, we joyfully invite you to share in our Nikah &amp; Walima celebrations.
+        </p>
+      </div>
+
+      <!-- Bottom Interactive Open Button & Venue -->
+      <div class="mb-2 flex flex-col items-center gap-3">
+        <button
+          id="open-invite-btn"
+          type="button"
+          class="group relative inline-flex items-center gap-3 rounded-full bg-emerald-deep px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-ivory shadow-lg transition-all duration-300 hover:bg-emerald-muted hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gold-antique focus:ring-offset-2 focus:ring-offset-ivory active:scale-95"
+        >
+          <span>Open Invitation</span>
+          <svg class="h-4 w-4 text-gold-light transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+        <span class="font-serif text-base font-medium tracking-wide text-emerald-deep/90 sm:text-lg">
+          Baithul Ameen, Mammakkunnu
+        </span>
+      </div>
+
+      <!-- Bottom Corner Filigree Ornaments -->
+      <svg class="pointer-events-none absolute bottom-4 left-4 h-12 w-12 -rotate-90 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
+        <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="pointer-events-none absolute bottom-4 right-4 h-12 w-12 rotate-180 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
+        <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY HEADER / NAVIGATION                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b gold-hairline bg-ivory/85 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3.5 sm:px-8" aria-label="Primary Navigation">
+      <a href="#top" class="font-serif text-xl font-semibold tracking-wider text-emerald-deep transition hover:text-gold-antique">
+        A <span class="italic text-gold-antique">&amp;</span> N
+      </a>
+
+      <div class="flex items-center gap-6 sm:gap-8">
+        <a href="#events" class="text-xs font-medium uppercase tracking-[0.18em] text-slate transition hover:text-emerald-deep">
+          Events
+        </a>
+        <a href="#family" class="text-xs font-medium uppercase tracking-[0.18em] text-slate transition hover:text-emerald-deep">
+          Family
+        </a>
+        <a href="#wishes" class="text-xs font-medium uppercase tracking-[0.18em] text-slate transition hover:text-emerald-deep">
+          Wishes
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN INVITATION CONTENT                                               -->
+  <!-- ===================================================================== -->
+  <main id="top" class="islamic-pattern">
+
+    <!-- =================================================================== -->
+    <!-- 3. QURANIC VERSE & COUNTDOWN SECTION                                -->
+    <!-- =================================================================== -->
+    <section class="mx-auto max-w-3xl px-5 pb-16 pt-12 text-center sm:px-8 sm:pb-24 sm:pt-16">
+      <div class="reveal rounded-3xl border gold-hairline bg-white/80 px-6 py-12 shadow-soft backdrop-blur-sm sm:px-12 sm:py-16">
+        
+        <!-- Bismillah & Header -->
+        <p class="font-arabic text-3xl text-emerald-deep sm:text-4xl">﷽</p>
+        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-antique">
+          Nikah &amp; Wedding Reception &middot; 2026
+        </p>
+
+        <!-- Decorative Divider -->
+        <div class="my-7 flex items-center justify-center gap-3 text-gold-antique/60">
+          <span class="h-px w-14 bg-gold-antique/35"></span>
+          <span class="h-1.5 w-1.5 rotate-45 bg-gold-antique"></span>
+          <span class="h-px w-14 bg-gold-antique/35"></span>
+        </div>
+
+        <!-- Quranic Quote -->
+        <blockquote class="mx-auto max-w-xl">
+          <p class="font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
+            “And of His signs is this: He created for you, from among yourselves, spouses so that you may find rest in them, and He placed between you love and mercy. Surely in that are signs for people who reflect.”
+          </p>
+          <footer class="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-gold-antique">
+            Surah Ar-Rum &middot; 30:21
+          </footer>
+        </blockquote>
+
+        <!-- Bismillahi Rahmani Raheem -->
+        <p class="mt-10 font-serif text-lg font-medium tracking-wide text-emerald-deep">
+          Bismillahi Rahmani Raheem
+        </p>
+
+        <!-- Date Grid Cards -->
+        <div class="mx-auto mt-6 grid max-w-md grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="rounded-2xl border gold-hairline bg-ivory px-2 py-3.5 shadow-card">
+            <span class="block font-serif text-2xl font-bold text-emerald-deep sm:text-3xl">26</span>
+            <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-slate">Date</span>
+          </div>
+          <div class="rounded-2xl border gold-hairline bg-ivory px-2 py-3.5 shadow-card">
+            <span class="block font-serif text-2xl font-bold text-emerald-deep sm:text-3xl">DEC</span>
+            <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-slate">Month</span>
+          </div>
+          <div class="rounded-2xl border gold-hairline bg-ivory px-2 py-3.5 shadow-card">
+            <span class="block font-serif text-2xl font-bold text-emerald-deep sm:text-3xl">2026</span>
+            <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-slate">Year</span>
+          </div>
+          <div class="rounded-2xl border gold-hairline bg-ivory px-2 py-3.5 shadow-card">
+            <span class="block font-serif text-2xl font-bold text-gold-antique sm:text-3xl">ASR</span>
+            <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-slate">After</span>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="mt-10 border-t gold-hairline pt-8">
+          <div id="countdown-grid" class="mx-auto grid max-w-sm grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-emerald-deep px-2 py-3 text-ivory shadow-sm">
+              <span id="cd-days" class="block font-serif text-2xl font-semibold text-gold-light sm:text-3xl">--</span>
+              <span class="mt-0.5 block text-[10px] uppercase tracking-[0.16em] text-ivory/80">Days</span>
+            </div>
+            <div class="rounded-2xl bg-emerald-deep px-2 py-3 text-ivory shadow-sm">
+              <span id="cd-hours" class="block font-serif text-2xl font-semibold text-gold-light sm:text-3xl">--</span>
+              <span class="mt-0.5 block text-[10px] uppercase tracking-[0.16em] text-ivory/80">Hours</span>
+            </div>
+            <div class="rounded-2xl bg-emerald-deep px-2 py-3 text-ivory shadow-sm">
+              <span id="cd-mins" class="block font-serif text-2xl font-semibold text-gold-light sm:text-3xl">--</span>
+              <span class="mt-0.5 block text-[10px] uppercase tracking-[0.16em] text-ivory/80">Mins</span>
+            </div>
+            <div class="rounded-2xl bg-emerald-deep px-2 py-3 text-ivory shadow-sm">
+              <span id="cd-secs" class="block font-serif text-2xl font-semibold text-gold-light sm:text-3xl">--</span>
+              <span class="mt-0.5 block text-[10px] uppercase tracking-[0.16em] text-ivory/80">Secs</span>
+            </div>
+          </div>
+          <p id="countdown-caption" class="mt-3.5 font-serif text-base italic text-slate">
+            until the Nikah, insha'Allah
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. CELEBRATION / EVENTS SECTION                                     -->
+    <!-- =================================================================== -->
+    <section id="events" class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <!-- Section Heading -->
+      <div class="reveal text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
+          The celebration
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-emerald-deep sm:text-5xl">
+          Two days, <span class="italic font-normal text-gold-antique">one blessed union</span>
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate sm:text-base">
+          In the name of Allah, the Most Gracious, the Most Merciful — with joyful hearts,
+          <strong class="font-semibold text-ink">Mr. Abdul Azeez Karammal</strong> &amp;
+          <strong class="font-semibold text-ink">Mrs. Ayisha Manherikkandi</strong> warmly invite you to the Nikah and wedding celebrations of their son
+          <strong class="font-semibold text-emerald-deep">Anas MK</strong> with
+          <strong class="font-semibold text-emerald-deep">Fathimathul Nidha U</strong>, daughter of
+          <strong class="font-semibold text-ink">Mr. Ibrahim Vazhayil</strong> &amp;
+          <strong class="font-semibold text-ink">Mrs. Sahira Ummalil</strong>.
+        </p>
+      </div>
+
+      <!-- Two Event Cards -->
+      <div class="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
+        
+        <!-- EVENT 01: NIKAH CEREMONY -->
+        <article class="reveal flex flex-col justify-between rounded-3xl border gold-hairline bg-white/90 p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-9">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center rounded-full bg-gold-pale px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-antique">
+                Event 01
+              </span>
+              <span class="text-xs font-medium text-slate">Saturday &middot; 26 Dec 2026</span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-3xl font-semibold text-emerald-deep">
+              Nikah Ceremony
+            </h3>
+
+            <div class="my-5 h-px w-full bg-gold-antique/20"></div>
+
+            <ul class="space-y-4 text-sm text-ink">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate">Time</span>
+                  <span class="font-medium">After Asr prayer (approx. 4:00 PM)</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate">Venue</span>
+                  <span class="font-medium">Darussalam Masjid, Dharmadam</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Event 01 Actions -->
+          <div class="mt-8 flex flex-wrap gap-3 pt-2">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Darussalam+Masjid+Dharmadam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-deep px-4 py-3 text-xs font-medium uppercase tracking-wider text-ivory transition hover:bg-emerald-muted"
+            >
+              <svg class="h-4 w-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Venue location</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="downloadICS('nikah')"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border gold-hairline bg-ivory px-4 py-3 text-xs font-medium uppercase tracking-wider text-emerald-deep transition hover:bg-gold-pale"
+            >
+              <svg class="h-4 w-4 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              <span>Add to calendar</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- EVENT 02: GROOM'S WEDDING RECEPTION (WALIMA) -->
+        <article class="reveal relative flex flex-col justify-between rounded-3xl border-2 border-gold-antique/45 bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 sm:p-9">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center rounded-full bg-emerald-deep px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
+                Event 02
+              </span>
+              <span class="text-xs font-medium text-slate">Sunday &middot; 27 Dec 2026</span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-3xl font-semibold text-emerald-deep">
+              Wedding Reception <span class="block text-xl font-normal italic text-gold-antique sm:inline">(Walima)</span>
+            </h3>
+
+            <div class="my-5 h-px w-full bg-gold-antique/20"></div>
+
+            <ul class="space-y-4 text-sm text-ink">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate">Time</span>
+                  <span class="font-medium">12:00 PM onwards</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate">Venue</span>
+                  <span class="font-medium">Baithul Ameen, Mammakkunnu</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate">Hosted by</span>
+                  <span class="font-medium text-emerald-deep">The Groom's Family</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Event 02 Actions -->
+          <div class="mt-8 flex flex-wrap gap-3 pt-2">
+            <a
+              href="https://maps.app.goo.gl/j56nGMagmMAtjSr86"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-deep px-4 py-3 text-xs font-medium uppercase tracking-wider text-ivory transition hover:bg-emerald-muted"
+            >
+              <svg class="h-4 w-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Venue location</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="downloadICS('reception')"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border gold-hairline bg-ivory px-4 py-3 text-xs font-medium uppercase tracking-wider text-emerald-deep transition hover:bg-gold-pale"
+            >
+              <svg class="h-4 w-4 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              <span>Add to calendar</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. FAMILY SECTION ("Two families, one bond")                        -->
+    <!-- =================================================================== -->
+    <section id="family" class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <div class="reveal text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
+          Two families, one bond
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-emerald-deep sm:text-5xl">
+          With the blessings <span class="italic font-normal text-gold-antique">of our families</span>
+        </h2>
+      </div>
+
+      <!-- Groom Card First, then Bride Card -->
+      <div class="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
+        <!-- Groom Card -->
+        <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-8 text-center shadow-card">
+          <span class="inline-block rounded-full bg-emerald-soft px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-deep">
+            The Groom
+          </span>
+          <h3 class="mt-4 font-serif text-3xl font-semibold text-emerald-deep">
+            Anas MK
+          </h3>
+          <div class="mx-auto my-4 h-px w-12 bg-gold-antique/40"></div>
+          <p class="text-xs uppercase tracking-widest text-slate">Son of</p>
+          <p class="mt-1.5 font-serif text-xl font-medium text-ink">
+            Mr. Abdul Azeez Karammal
+          </p>
+          <p class="font-serif text-lg italic text-gold-antique">&amp;</p>
+          <p class="font-serif text-xl font-medium text-ink">
+            Mrs. Ayisha Manherikkandi
+          </p>
+        </div>
+
+        <!-- Bride Card -->
+        <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-8 text-center shadow-card">
+          <span class="inline-block rounded-full bg-gold-pale px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-antique">
+            The Bride
+          </span>
+          <h3 class="mt-4 font-serif text-3xl font-semibold text-emerald-deep">
+            Fathimathul Nidha U
+          </h3>
+          <div class="mx-auto my-4 h-px w-12 bg-gold-antique/40"></div>
+          <p class="text-xs uppercase tracking-widest text-slate">Daughter of</p>
+          <p class="mt-1.5 font-serif text-xl font-medium text-ink">
+            Mr. Ibrahim Vazhayil
+          </p>
+          <p class="font-serif text-lg italic text-gold-antique">&amp;</p>
+          <p class="font-serif text-xl font-medium text-ink">
+            Mrs. Sahira Ummalil
+          </p>
+        </div>
+      </div>
+
+      <!-- Subtle Family Compliments Note -->
+      <p class="reveal mt-8 text-center font-serif text-lg italic text-slate">
+        With love and compliments from <span class="font-medium text-emerald-deep">Karammal &amp; Manherikkandi Families</span>
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PROPHETIC DU'A SECTION ("Barakallahu Lakuma")                    -->
+    <!-- =================================================================== -->
+    <section class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+      <div class="reveal relative overflow-hidden rounded-3xl bg-emerald-deep px-6 py-12 text-center text-ivory shadow-soft sm:px-12 sm:py-16">
+        <!-- Subtle inner border frame -->
+        <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold-light/25"></div>
+
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-light">
+          With love
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-ivory sm:text-4xl">
+          Barakallahu <span class="italic font-normal text-gold-light">Lakuma</span>
+        </h2>
+
+        <p class="mt-2 font-serif text-lg italic text-ivory/80">
+          Anas &amp; Nidha
+        </p>
+
+        <!-- Arabic Calligraphy Du'a -->
+        <p class="mt-8 font-arabic text-2xl leading-loose text-gold-light sm:text-4xl sm:leading-relaxed" dir="rtl" lang="ar">
+          بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </p>
+
+        <!-- English Translation -->
+        <p class="mx-auto mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-ivory/95 sm:text-xl">
+          “May Allah bless you both, send His blessings upon you, and unite you together in goodness.”
+        </p>
+
+        <p class="mt-3 text-[11px] uppercase tracking-[0.22em] text-gold-light/85">
+          The Prophetic du'a for the newly wed
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. INTERACTIVE WISHES & DU'A GUESTBOOK (Starts Clean & Empty)       -->
+    <!-- =================================================================== -->
+    <section id="wishes" class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+      <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-7 shadow-card sm:p-11">
+        <div class="text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
+            Your blessings
+          </p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-emerald-deep sm:text-4xl">
+            Send your <span class="italic font-normal text-gold-antique">heartfelt wishes</span>
+          </h2>
+          <p class="mt-2 text-xs text-slate sm:text-sm">
+            Leave your du'a and warm wishes for Anas &amp; Nidha.
+          </p>
+        </div>
+
+        <form id="wish-form" class="mt-8 space-y-4">
+          <div>
+            <label for="guest-name" class="block text-xs font-medium uppercase tracking-[0.16em] text-slate">
+              Your name
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="e.g., Manherikkandi Family"
+              class="mt-1.5 w-full rounded-xl border gold-hairline bg-ivory/70 px-4 py-3 text-sm text-ink placeholder-slate/50 transition focus:border-gold-antique focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-antique/20"
+            />
+          </div>
+
+          <div>
+            <label for="guest-message" class="block text-xs font-medium uppercase tracking-[0.16em] text-slate">
+              Your message
+            </label>
+            <textarea
+              id="guest-message"
+              rows="3"
+              required
+              placeholder="Write your du'a or wedding wishes..."
+              class="mt-1.5 w-full rounded-xl border gold-hairline bg-ivory/70 px-4 py-3 text-sm text-ink placeholder-slate/50 transition focus:border-gold-antique focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-antique/20"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-emerald-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory shadow-sm transition hover:bg-emerald-muted active:scale-[0.99]"
+          >
+            Send your wish
+          </button>
+        </form>
+
+        <!-- Dynamic Wishes Container (No pre-filled sample messages) -->
+        <div id="wishes-list" class="mt-8 space-y-3 border-t gold-hairline pt-6" aria-live="polite">
+          <p class="text-center font-serif text-base italic text-slate">
+            Be the first to send your du'a and wishes to Anas &amp; Nidha.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER & SHARING                                                   -->
+  <!-- ===================================================================== -->
+  <footer class="border-t gold-hairline bg-parchment/75 px-5 py-14 text-center sm:px-8">
+    <div class="mx-auto max-w-2xl space-y-4">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
+        With love &amp; du'a
+      </p>
+
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-slate">
+        26 December 2026 &middot; Dharmadam, Kerala
+      </p>
+
+      <h2 class="pt-2 font-serif text-4xl font-semibold text-emerald-deep sm:text-5xl">
+        Anas <span class="italic font-normal text-gold-antique">&amp;</span> Nidha
+      </h2>
+
+      <p class="text-xs leading-relaxed text-slate sm:text-sm">
+        Nikah &middot; Darussalam Masjid, Dharmadam <span class="mx-1.5 text-gold-antique">|</span> Reception &middot; Baithul Ameen, Mammakkunnu
+      </p>
+
+      <!-- Share Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-6">
+        <button
+          id="whatsapp-share-btn"
+          type="button"
+          class="inline-flex items-center gap-2.5 rounded-full bg-emerald-deep px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-ivory shadow-sm transition hover:bg-emerald-muted active:scale-95"
+        >
+          <svg class="h-4 w-4 text-gold-light" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Share on WhatsApp</span>
+        </button>
+
+        <button
+          id="copy-link-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border gold-hairline bg-white px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-emerald-deep shadow-sm transition hover:bg-gold-pale active:scale-95"
+        >
+          <svg class="h-4 w-4 text-gold-antique" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+          <span>Copy link</span>
+        </button>
+      </div>
+
+      <p class="pt-6 text-[11px] tracking-wider text-slate/75">
+        Hosted with love by the family of Mr. Abdul Azeez Karammal
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces alert() cleanly)                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-6 rounded-full bg-emerald-deep px-6 py-3 text-xs font-medium tracking-wider text-ivory opacity-0 shadow-xl transition-all duration-300"
+  >
+    Link copied to clipboard
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Cover / Hero Envelope Interaction
+    // -----------------------------------------------------------------------
+    const coverOverlay = document.getElementById('cover-overlay');
+    const openInviteBtn = document.getElementById('open-invite-btn');
+
+    // Lock body scroll initially until invitation is opened
+    document.body.style.overflow = 'hidden';
+
+    openInviteBtn.addEventListener('click', () => {
+      coverOverlay.classList.add('opened');
+      document.body.style.overflow = '';
+      setTimeout(revealOnScroll, 250);
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Scroll Reveal Intersection Observer
+    // -----------------------------------------------------------------------
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach((el) => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 60) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll, { passive: true });
+    window.addEventListener('load', revealOnScroll);
+
+    // -----------------------------------------------------------------------
+    // 3. Live Ticking Countdown (Target: Dec 26, 2026 at 16:00 IST / UTC+5:30)
+    // -----------------------------------------------------------------------
+    const nikahTimestamp = new Date('2026-12-26T16:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = nikahTimestamp - now;
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const captionEl = document.getElementById('countdown-caption');
+
+      if (distance <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+        captionEl.textContent = 'Alhamdulillah, the blessed union has begun!';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minsEl.textContent = String(minutes).padStart(2, '0');
+      secsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // -----------------------------------------------------------------------
+    // 4. Add to Calendar (.ics file download for Nikah & Reception)
+    // -----------------------------------------------------------------------
+    function downloadICS(eventType) {
+      let title, description, location, dtStart, dtEnd, filename;
+
+      if (eventType === 'nikah') {
+        title = 'Nikah Ceremony: Anas MK & Fathimathul Nidha U';
+        description = 'Nikah ceremony of Anas MK (S/o Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi) and Fathimathul Nidha U (D/o Mr. Ibrahim Vazhayil & Mrs. Sahira Ummalil).';
+        location = 'Darussalam Masjid, Dharmadam, Kerala';
+        dtStart = '20261226T103000Z';
+        dtEnd = '20261226T120000Z';
+        filename = 'Anas-Nidha-Nikah.ics';
+      } else {
+        title = 'Wedding Reception (Walima): Anas MK & Fathimathul Nidha U';
+        description = 'Groom-side Wedding Reception (Walima) hosted by The Groom\'s Family at Baithul Ameen, Mammakkunnu.';
+        location = 'Baithul Ameen, Mammakkunnu, Kerala';
+        dtStart = '20261227T063000Z';
+        dtEnd = '20261227T103000Z';
+        filename = 'Anas-Nidha-Reception.ics';
+      }
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Anas & Nidha Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${description}`,
+        `LOCATION:${location}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast('Calendar invite downloaded');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. Interactive Wishes Guestbook (Starts Clean, Saves to LocalStorage)
+    // -----------------------------------------------------------------------
+    const wishForm = document.getElementById('wish-form');
+    const wishesList = document.getElementById('wishes-list');
+    const WISHES_KEY = 'anas_nidha_groom_wishes_v2';
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderWishes() {
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
+      } catch (e) {
+        saved = [];
+      }
+
+      if (!saved.length) {
+        wishesList.innerHTML = `
+          <p class="text-center font-serif text-base italic text-slate">
+            Be the first to send your du'a and wishes to Anas &amp; Nidha.
+          </p>
+        `;
+        return;
+      }
+
+      wishesList.innerHTML = saved
+        .map(
+          (item) => `
+          <div class="rounded-2xl border gold-hairline bg-ivory/80 p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-emerald-deep">${escapeHTML(item.name)}</span>
+              <span class="text-[11px] text-slate">${escapeHTML(item.date)}</span>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink">${escapeHTML(item.message)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const messageInput = document.getElementById('guest-message');
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+      if (!name || !message) return;
+
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
+      } catch (err) {
+        saved = [];
+      }
+
+      saved.unshift({
+        name,
+        message,
+        date: new Date().toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }),
+      });
+
+      try {
+        localStorage.setItem(WISHES_KEY, JSON.stringify(saved));
+      } catch (err) {
+        // Fallback if storage is restricted
+      }
+
+      nameInput.value = '';
+      messageInput.value = '';
+      renderWishes();
+      showToast('Thank you! Your du\'a & wish has been added.');
+    });
+
+    renderWishes();
+
+    // -----------------------------------------------------------------------
+    // 6. WhatsApp Share & Copy Link with Toast Feedback
+    // -----------------------------------------------------------------------
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+      const shareText = [
+        '﷽',
+        '*Nikah & Wedding Reception — Anas & Nidha*',
+        '',
+        'With joyful hearts, Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi cordially invite you and your family to the Nikah and Wedding Reception of their son *Anas MK* with *Fathimathul Nidha U*.',
+        '',
+        '• *Nikah:* Saturday, 26 Dec 2026 (After Asr) at Darussalam Masjid, Dharmadam',
+        '• *Reception (Walima):* Sunday, 27 Dec 2026 (12:00 PM onwards) at Baithul Ameen, Mammakkunnu',
+        '',
+        'View Invitation:',
+        window.location.href,
+      ].join('\n');
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Invitation link copied!');
+      } catch (err) {
+        showToast('Unable to copy link');
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
+</body>
+</html>
