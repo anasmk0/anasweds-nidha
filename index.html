@@ -6,12 +6,10 @@
   <title>Anas &amp; Nidha — Nikah &amp; Wedding Reception</title>
   <meta name="description" content="In the name of Allah, Mr. Abdul Azeez Karammal & Mrs. Ayisha Manherikkandi warmly invite you to the Nikah and Wedding Reception of Anas MK & Fathimathul Nidha U." />
 
-  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean UI), Amiri (Arabic Calligraphy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -48,7 +46,6 @@
   </script>
 
   <style>
-    /* Custom subtle geometric pattern and refined styling */
     body {
       background-color: #FAF7F2;
       color: #242925;
@@ -62,7 +59,6 @@
       background-position: 0 0, 18px 18px;
     }
 
-    /* Smooth scroll reveal classes */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -75,12 +71,10 @@
       transform: translateY(0);
     }
 
-    /* Subtle gold hairline border */
     .gold-hairline {
       border-color: rgba(184, 146, 74, 0.32);
     }
 
-    /* Envelope cover overlay transition */
     #cover-overlay {
       transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
     }
@@ -91,7 +85,6 @@
       pointer-events: none;
     }
 
-    /* Gentle floating animation for cover ornament */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
@@ -99,18 +92,55 @@
     .animate-float {
       animation: floatSlow 4.5s ease-in-out infinite;
     }
+
+    /* Floating Rose Petals */
+    .petal-field {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 600px;
+    }
+    .petal {
+      position: absolute;
+      top: -8%;
+      width: var(--w, 14px);
+      height: calc(var(--w, 14px) * 1.18);
+      border-radius: 100% 0 60% 50% / 60% 0 100% 50%;
+      opacity: 0.55;
+      transform-origin: 50% 40%;
+      will-change: transform, top;
+      box-shadow: inset -2px -3px 5px rgba(120, 24, 46, 0.25), inset 2px 2px 4px rgba(255, 255, 255, 0.35);
+      animation: petalFall var(--dur, 18s) linear infinite var(--delay, 0s),
+                 petalFlutter var(--sway, 5s) ease-in-out infinite var(--delay, 0s);
+    }
+    .petal.t-light { background: radial-gradient(120% 120% at 32% 20%, #fbe3e8, #f1a8b6 55%, #df7c90 100%); }
+    .petal.t-mid   { background: radial-gradient(120% 120% at 32% 20%, #f4bac6, #d76e84 55%, #b94c66 100%); }
+    .petal.t-deep  { background: radial-gradient(120% 120% at 32% 20%, #e88ba0, #b53f5a 52%, #8c2e45 100%); }
+    @keyframes petalFall {
+      0%   { top: -8%; }
+      100% { top: 110%; }
+    }
+    @keyframes petalFlutter {
+      0%   { transform: translateX(-13px) rotate3d(1, 1, 0.2, 0deg); }
+      50%  { transform: translateX(13px) rotate3d(1, 1, 0.2, 180deg); }
+      100% { transform: translateX(-13px) rotate3d(1, 1, 0.2, 360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .petal { display: none; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold-pale selection:text-emerald-deep">
 
-  <!-- ===================================================================== -->
-  <!-- 1. INTERACTIVE COVER / HERO OVERLAY ("Open Invitation")               -->
-  <!-- ===================================================================== -->
+  <div class="petal-field" id="petal-field" aria-hidden="true"></div>
+  <audio id="bg-music" src="nazar-lagi-wedding.mp3" preload="auto" loop></audio>
+
+  <!-- 1. INTERACTIVE COVER OVERLAY -->
   <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory islamic-pattern px-5 py-8 text-center">
-    <!-- Decorative Outer Frame -->
     <div class="relative flex h-full w-full max-w-lg flex-col items-center justify-between rounded-3xl border gold-hairline bg-ivory/90 px-6 py-10 shadow-soft backdrop-blur-sm sm:px-10">
-      
-      <!-- Corner Islamic Filigree Ornaments (Top Left & Top Right) -->
+
       <svg class="pointer-events-none absolute left-4 top-4 h-12 w-12 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
         <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
         <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
@@ -122,7 +152,6 @@
         <path d="M4 20C14 20 20 14 20 4" stroke="currentColor" stroke-width="1"/>
       </svg>
 
-      <!-- Top Bismillah & Subtitle -->
       <div class="mt-2 space-y-2 animate-float">
         <p class="font-arabic text-3xl text-emerald-deep sm:text-4xl" aria-label="Bismillah">﷽</p>
         <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-antique">
@@ -130,7 +159,6 @@
         </p>
       </div>
 
-      <!-- Center Main Title & Date -->
       <div class="my-auto space-y-5">
         <div class="mx-auto flex items-center justify-center gap-3 text-gold-antique/70">
           <span class="h-px w-10 bg-gold-antique/40"></span>
@@ -153,7 +181,6 @@
         </p>
       </div>
 
-      <!-- Bottom Interactive Open Button & Venue -->
       <div class="mb-2 flex flex-col items-center gap-3">
         <button
           id="open-invite-btn"
@@ -170,7 +197,6 @@
         </span>
       </div>
 
-      <!-- Bottom Corner Filigree Ornaments -->
       <svg class="pointer-events-none absolute bottom-4 left-4 h-12 w-12 -rotate-90 text-gold-antique/50" viewBox="0 0 64 64" fill="none">
         <path d="M4 4H36C20 4 4 20 4 36V4Z" stroke="currentColor" stroke-width="1.2"/>
         <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
@@ -182,16 +208,14 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. STICKY HEADER / NAVIGATION                                         -->
-  <!-- ===================================================================== -->
+  <!-- 2. STICKY HEADER / NAVIGATION -->
   <header class="sticky top-0 z-30 border-b gold-hairline bg-ivory/85 backdrop-blur-md">
     <nav class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3.5 sm:px-8" aria-label="Primary Navigation">
       <a href="#top" class="font-serif text-xl font-semibold tracking-wider text-emerald-deep transition hover:text-gold-antique">
         A <span class="italic text-gold-antique">&amp;</span> N
       </a>
 
-      <div class="flex items-center gap-6 sm:gap-8">
+      <div class="flex items-center gap-4 sm:gap-7">
         <a href="#events" class="text-xs font-medium uppercase tracking-[0.18em] text-slate transition hover:text-emerald-deep">
           Events
         </a>
@@ -201,35 +225,36 @@
         <a href="#wishes" class="text-xs font-medium uppercase tracking-[0.18em] text-slate transition hover:text-emerald-deep">
           Wishes
         </a>
+        <button
+          id="music-toggle-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border gold-hairline bg-ivory px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-deep transition hover:bg-gold-pale"
+          aria-label="Toggle background music"
+        >
+          <span id="music-status">Play Music</span>
+        </button>
       </div>
     </nav>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN INVITATION CONTENT                                               -->
-  <!-- ===================================================================== -->
+  <!-- MAIN INVITATION CONTENT -->
   <main id="top" class="islamic-pattern">
 
-    <!-- =================================================================== -->
-    <!-- 3. QURANIC VERSE & COUNTDOWN SECTION                                -->
-    <!-- =================================================================== -->
+    <!-- 3. QURANIC VERSE & COUNTDOWN SECTION -->
     <section class="mx-auto max-w-3xl px-5 pb-16 pt-12 text-center sm:px-8 sm:pb-24 sm:pt-16">
       <div class="reveal rounded-3xl border gold-hairline bg-white/80 px-6 py-12 shadow-soft backdrop-blur-sm sm:px-12 sm:py-16">
-        
-        <!-- Bismillah & Header -->
+
         <p class="font-arabic text-3xl text-emerald-deep sm:text-4xl">﷽</p>
         <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-antique">
           Nikah &amp; Wedding Reception &middot; 2026
         </p>
 
-        <!-- Decorative Divider -->
         <div class="my-7 flex items-center justify-center gap-3 text-gold-antique/60">
           <span class="h-px w-14 bg-gold-antique/35"></span>
           <span class="h-1.5 w-1.5 rotate-45 bg-gold-antique"></span>
           <span class="h-px w-14 bg-gold-antique/35"></span>
         </div>
 
-        <!-- Quranic Quote -->
         <blockquote class="mx-auto max-w-xl">
           <p class="font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
             “And of His signs is this: He created for you, from among yourselves, spouses so that you may find rest in them, and He placed between you love and mercy. Surely in that are signs for people who reflect.”
@@ -239,12 +264,10 @@
           </footer>
         </blockquote>
 
-        <!-- Bismillahi Rahmani Raheem -->
         <p class="mt-10 font-serif text-lg font-medium tracking-wide text-emerald-deep">
           Bismillahi Rahmani Raheem
         </p>
 
-        <!-- Date Grid Cards -->
         <div class="mx-auto mt-6 grid max-w-md grid-cols-4 gap-2.5 sm:gap-4">
           <div class="rounded-2xl border gold-hairline bg-ivory px-2 py-3.5 shadow-card">
             <span class="block font-serif text-2xl font-bold text-emerald-deep sm:text-3xl">26</span>
@@ -264,7 +287,6 @@
           </div>
         </div>
 
-        <!-- Live Countdown Timer -->
         <div class="mt-10 border-t gold-hairline pt-8">
           <div id="countdown-grid" class="mx-auto grid max-w-sm grid-cols-4 gap-3">
             <div class="rounded-2xl bg-emerald-deep px-2 py-3 text-ivory shadow-sm">
@@ -292,11 +314,8 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 4. CELEBRATION / EVENTS SECTION                                     -->
-    <!-- =================================================================== -->
+    <!-- 4. CELEBRATION / EVENTS SECTION -->
     <section id="events" class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
-      <!-- Section Heading -->
       <div class="reveal text-center">
         <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
           The celebration
@@ -315,10 +334,8 @@
         </p>
       </div>
 
-      <!-- Two Event Cards -->
       <div class="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
-        
-        <!-- EVENT 01: NIKAH CEREMONY -->
+
         <article class="reveal flex flex-col justify-between rounded-3xl border gold-hairline bg-white/90 p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-9">
           <div>
             <div class="flex items-center justify-between">
@@ -357,7 +374,6 @@
             </ul>
           </div>
 
-          <!-- Event 01 Actions -->
           <div class="mt-8 flex flex-wrap gap-3 pt-2">
             <a
               href="https://www.google.com/maps/search/?api=1&query=Darussalam+Masjid+Dharmadam"
@@ -385,7 +401,6 @@
           </div>
         </article>
 
-        <!-- EVENT 02: GROOM'S WEDDING RECEPTION (WALIMA) -->
         <article class="reveal relative flex flex-col justify-between rounded-3xl border-2 border-gold-antique/45 bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 sm:p-9">
           <div>
             <div class="flex items-center justify-between">
@@ -433,7 +448,6 @@
             </ul>
           </div>
 
-          <!-- Event 02 Actions -->
           <div class="mt-8 flex flex-wrap gap-3 pt-2">
             <a
               href="https://maps.app.goo.gl/j56nGMagmMAtjSr86"
@@ -464,9 +478,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 5. FAMILY SECTION ("Two families, one bond")                        -->
-    <!-- =================================================================== -->
+    <!-- 5. FAMILY SECTION -->
     <section id="family" class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
       <div class="reveal text-center">
         <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
@@ -477,9 +489,7 @@
         </h2>
       </div>
 
-      <!-- Groom Card First, then Bride Card -->
       <div class="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
-        <!-- Groom Card -->
         <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-8 text-center shadow-card">
           <span class="inline-block rounded-full bg-emerald-soft px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-deep">
             The Groom
@@ -498,7 +508,6 @@
           </p>
         </div>
 
-        <!-- Bride Card -->
         <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-8 text-center shadow-card">
           <span class="inline-block rounded-full bg-gold-pale px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-antique">
             The Bride
@@ -518,18 +527,14 @@
         </div>
       </div>
 
-      <!-- Subtle Family Compliments Note -->
       <p class="reveal mt-8 text-center font-serif text-lg italic text-slate">
         With love and compliments from <span class="font-medium text-emerald-deep">Karammal &amp; Manherikkandi Families</span>
       </p>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 6. PROPHETIC DU'A SECTION ("Barakallahu Lakuma")                    -->
-    <!-- =================================================================== -->
+    <!-- 6. PROPHETIC DU'A SECTION -->
     <section class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
       <div class="reveal relative overflow-hidden rounded-3xl bg-emerald-deep px-6 py-12 text-center text-ivory shadow-soft sm:px-12 sm:py-16">
-        <!-- Subtle inner border frame -->
         <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold-light/25"></div>
 
         <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-light">
@@ -543,12 +548,10 @@
           Anas &amp; Nidha
         </p>
 
-        <!-- Arabic Calligraphy Du'a -->
         <p class="mt-8 font-arabic text-2xl leading-loose text-gold-light sm:text-4xl sm:leading-relaxed" dir="rtl" lang="ar">
           بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
         </p>
 
-        <!-- English Translation -->
         <p class="mx-auto mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-ivory/95 sm:text-xl">
           “May Allah bless you both, send His blessings upon you, and unite you together in goodness.”
         </p>
@@ -559,9 +562,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 7. INTERACTIVE WISHES & DU'A GUESTBOOK (Starts Clean & Empty)       -->
-    <!-- =================================================================== -->
+    <!-- 7. INTERACTIVE WISHES & DU'A GUESTBOOK -->
     <section id="wishes" class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
       <div class="reveal rounded-3xl border gold-hairline bg-white/90 p-7 shadow-card sm:p-11">
         <div class="text-center">
@@ -611,7 +612,6 @@
           </button>
         </form>
 
-        <!-- Dynamic Wishes Container (No pre-filled sample messages) -->
         <div id="wishes-list" class="mt-8 space-y-3 border-t gold-hairline pt-6" aria-live="polite">
           <p class="text-center font-serif text-base italic text-slate">
             Be the first to send your du'a and wishes to Anas &amp; Nidha.
@@ -622,9 +622,7 @@
 
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 8. FOOTER & SHARING                                                   -->
-  <!-- ===================================================================== -->
+  <!-- 8. FOOTER & SHARING -->
   <footer class="border-t gold-hairline bg-parchment/75 px-5 py-14 text-center sm:px-8">
     <div class="mx-auto max-w-2xl space-y-4">
       <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">
@@ -643,7 +641,6 @@
         Nikah &middot; Darussalam Masjid, Dharmadam <span class="mx-1.5 text-gold-antique">|</span> Reception &middot; Baithul Ameen, Mammakkunnu
       </p>
 
-      <!-- Share Actions -->
       <div class="flex flex-wrap items-center justify-center gap-3 pt-6">
         <button
           id="whatsapp-share-btn"
@@ -674,9 +671,6 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION (Replaces alert() cleanly)                         -->
-  <!-- ===================================================================== -->
   <div
     id="toast"
     role="status"
@@ -686,28 +680,75 @@
     Link copied to clipboard
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC                                                      -->
-  <!-- ===================================================================== -->
   <script>
-    // -----------------------------------------------------------------------
-    // 1. Cover / Hero Envelope Interaction
-    // -----------------------------------------------------------------------
+    // Floating Rose Petals
+    (function initPetals() {
+      const field = document.getElementById('petal-field');
+      if (!field) return;
+      const tones = ['t-light', 't-mid', 't-deep'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal ' + tones[i % tones.length];
+        p.style.left = ((i * 5.7) % 98) + '%';
+        p.style.setProperty('--w', (11 + (i % 5) * 2.5) + 'px');
+        p.style.setProperty('--dur', (14 + (i % 6) * 3) + 's');
+        p.style.setProperty('--sway', (4 + (i % 4)) + 's');
+        p.style.setProperty('--delay', '-' + ((i * 2.3) % 16) + 's');
+        field.appendChild(p);
+      }
+    })();
+
+    // Cover & Song starting at 0:40 (40s)
     const coverOverlay = document.getElementById('cover-overlay');
     const openInviteBtn = document.getElementById('open-invite-btn');
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicStatus = document.getElementById('music-status');
+    const START_TIME = 40;
 
-    // Lock body scroll initially until invitation is opened
+    function startMusicAtOffset() {
+      if (!bgMusic) return;
+      const playFromOffset = () => {
+        if (bgMusic.currentTime < START_TIME) {
+          bgMusic.currentTime = START_TIME;
+        }
+        bgMusic.play().then(() => {
+          musicStatus.textContent = 'Pause Music';
+        }).catch(() => {});
+      };
+
+      if (bgMusic.readyState >= 1) {
+        playFromOffset();
+      } else {
+        bgMusic.addEventListener('loadedmetadata', playFromOffset, { once: true });
+      }
+    }
+
+    bgMusic.addEventListener('timeupdate', () => {
+      if (bgMusic.duration && bgMusic.currentTime >= bgMusic.duration - 0.3) {
+        bgMusic.currentTime = START_TIME;
+      }
+    });
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        startMusicAtOffset();
+      } else {
+        bgMusic.pause();
+        musicStatus.textContent = 'Play Music';
+      }
+    });
+
     document.body.style.overflow = 'hidden';
 
     openInviteBtn.addEventListener('click', () => {
       coverOverlay.classList.add('opened');
       document.body.style.overflow = '';
+      startMusicAtOffset();
       setTimeout(revealOnScroll, 250);
     });
 
-    // -----------------------------------------------------------------------
-    // 2. Scroll Reveal Intersection Observer
-    // -----------------------------------------------------------------------
+    // Scroll Reveal
     const revealElements = document.querySelectorAll('.reveal');
 
     function revealOnScroll() {
@@ -723,9 +764,7 @@
     window.addEventListener('scroll', revealOnScroll, { passive: true });
     window.addEventListener('load', revealOnScroll);
 
-    // -----------------------------------------------------------------------
-    // 3. Live Ticking Countdown (Target: Dec 26, 2026 at 16:00 IST / UTC+5:30)
-    // -----------------------------------------------------------------------
+    // Live Ticking Countdown
     const nikahTimestamp = new Date('2026-12-26T16:00:00+05:30').getTime();
 
     function updateCountdown() {
@@ -761,9 +800,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // -----------------------------------------------------------------------
-    // 4. Add to Calendar (.ics file download for Nikah & Reception)
-    // -----------------------------------------------------------------------
+    // Calendar (.ics) Download
     function downloadICS(eventType) {
       let title, description, location, dtStart, dtEnd, filename;
 
@@ -809,9 +846,7 @@
       showToast('Calendar invite downloaded');
     }
 
-    // -----------------------------------------------------------------------
-    // 5. Interactive Wishes Guestbook (Starts Clean, Saves to LocalStorage)
-    // -----------------------------------------------------------------------
+    // Wishes Guestbook
     const wishForm = document.getElementById('wish-form');
     const wishesList = document.getElementById('wishes-list');
     const WISHES_KEY = 'anas_nidha_groom_wishes_v2';
@@ -881,9 +916,7 @@
 
       try {
         localStorage.setItem(WISHES_KEY, JSON.stringify(saved));
-      } catch (err) {
-        // Fallback if storage is restricted
-      }
+      } catch (err) {}
 
       nameInput.value = '';
       messageInput.value = '';
@@ -893,9 +926,7 @@
 
     renderWishes();
 
-    // -----------------------------------------------------------------------
-    // 6. WhatsApp Share & Copy Link with Toast Feedback
-    // -----------------------------------------------------------------------
+    // WhatsApp Share & Copy Link
     function showToast(text) {
       const toast = document.getElementById('toast');
       toast.textContent = text;
