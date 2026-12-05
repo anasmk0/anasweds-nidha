@@ -954,90 +954,76 @@
       }
     }
 
-    // 6. Interactive Wishes Guestbook with localStorage
-    const wishForm = document.getElementById('wish-form');
-    const wishesList = document.getElementById('wishes-list');
-    const WISHES_KEY = 'anas_nidha_preview_wishes_v1';
+// 6. Interactive Wishes Guestbook with Google Sheets
+const WISHES_API_URL = 'https://script.google.com/macros/s/AKfycbz0RJ4JWk-rpNBoF6KAckdNpJDx4y-qxFV8kF7NGawml0f1yoFesuRzml5zG-EtCxzX/exec';
+const wishForm = document.getElementById('wish-form');
+const wishesList = document.getElementById('wishes-list');
 
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+async function loadPublicWishes() {
+  wishesList.innerHTML = '<p class="text-center font-serif text-base italic text-slate">Loading wishes...</p>';
+  try {
+    const res = await fetch(WISHES_API_URL, { method: 'GET' });
+    const wishes = await res.json();
+    renderWishes(wishes);
+  } catch (err) {
+    wishesList.innerHTML = '<p class="text-center font-serif text-base italic text-slate">Could not load wishes right now.</p>';
+  }
+}
 
-    function readSavedWishes() {
-      try {
-        const raw = localStorage.getItem(WISHES_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        return [];
-      }
-    }
+function renderWishes(wishes) {
+  if (!wishes || !wishes.length) {
+    wishesList.innerHTML = '<p class="text-center font-serif text-base italic text-slate">Be the first to send your du\'a and wishes to Anas &amp; Nidha.</p>';
+    return;
+  }
+  wishesList.innerHTML = wishes.map(item => `
+    <div class="rounded-2xl border gold-hairline bg-ivory/80 p-4 text-left">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm font-semibold text-emerald-deep">${escapeHTML(item.name)}</span>
+        <span class="text-[11px] text-slate">${escapeHTML(item.date)}</span>
+      </div>
+      <p class="mt-1.5 text-sm leading-relaxed text-ink">${escapeHTML(item.message)}</p>
+    </div>
+  `).join('');
+}
 
-    function writeSavedWishes(list) {
-      try {
-        localStorage.setItem(WISHES_KEY, JSON.stringify(list));
-      } catch (err) {
-        // Ignore storage restrictions in sandboxed environments
-      }
-    }
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
 
-    function renderWishes() {
-      const saved = readSavedWishes();
+wishForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nameInput = document.getElementById('guest-name');
+  const messageInput = document.getElementById('guest-message');
+  const name = nameInput.value.trim();
+  const message = messageInput.value.trim();
+  if (!name || !message) return;
 
-      if (!saved.length) {
-        wishesList.innerHTML = `
-          <p class="text-center font-serif text-base italic text-slate">
-            Be the first to send your du'a and wishes to Anas &amp; Nidha.
-          </p>
-        `;
-        return;
-      }
+  const formattedDate = new Date().toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
 
-      wishesList.innerHTML = saved
-        .map(
-          (item) => `
-          <div class="rounded-2xl border gold-hairline bg-ivory/80 p-4 text-left">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-emerald-deep">${escapeHTML(item.name)}</span>
-              <span class="text-[11px] text-slate">${escapeHTML(item.date)}</span>
-            </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink">${escapeHTML(item.message)}</p>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    wishForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('guest-name');
-      const messageInput = document.getElementById('guest-message');
-      const name = nameInput.value.trim();
-      const message = messageInput.value.trim();
-      if (!name || !message) return;
-
-      const saved = readSavedWishes();
-      saved.unshift({
-        name,
-        message,
-        date: new Date().toLocaleDateString('en-GB', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        }),
-      });
-
-      writeSavedWishes(saved);
-      nameInput.value = '';
-      messageInput.value = '';
-      renderWishes();
-      showToast("Thank you! Your du'a & wish has been added.");
+  try {
+    await fetch(WISHES_API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name, message, date: formattedDate })
     });
+    nameInput.value = '';
+    messageInput.value = '';
+    showToast("Thank you! Your du'a & wish has been added.");
+    await loadPublicWishes();
+  } catch (err) {
+    showToast("Failed to send wish. Please try again.");
+  }
+});
 
-    renderWishes();
-
+loadPublicWishes();
+    
     // 7. WhatsApp Share & Copy Link + Toast Feedback
     function showToast(text) {
       const toast = document.getElementById('toast');
